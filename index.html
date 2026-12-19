@@ -1,0 +1,724 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>شركة الصقر لكاميرات المراقبة - إدارة قتيبة الشمري</title>
+  <style>
+    :root {
+      --bg: #f4f6f9;
+      --card: #ffffff;
+      --primary: #0f172a;
+      --accent: #d97706;
+      --accent-hover: #b45309;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --danger: #dc2626;
+      --success: #16a34a;
+      --radius: 12px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    header {
+      background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+      color: #fff;
+      padding: 20px;
+      border-bottom: 4px solid var(--accent);
+    }
+
+    .header-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .brand h1 {
+      font-size: 1.6rem;
+      color: #fff;
+    }
+
+    .brand p {
+      font-size: 0.92rem;
+      color: #cbd5e1;
+    }
+
+    .tabs {
+      display: flex;
+      gap: 10px;
+    }
+
+    .tab-btn {
+      padding: 10px 18px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 0.95rem;
+      background: rgba(255, 255, 255, 0.12);
+      color: #fff;
+      transition: 0.2s;
+    }
+
+    .tab-btn.active {
+      background: var(--accent);
+      color: #fff;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 24px auto;
+      padding: 0 16px;
+    }
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .search-input {
+      flex: 1;
+      min-width: 240px;
+      padding: 11px 14px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: #fff;
+      font-size: 0.95rem;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+      gap: 20px;
+    }
+
+    .card {
+      background: var(--card);
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      overflow: hidden;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.05);
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.2s;
+    }
+
+    .card:hover {
+      transform: translateY(-3px);
+    }
+
+    .card-img-wrap {
+      width: 100%;
+      height: 200px;
+      background: #e2e8f0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .card-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .card-body {
+      padding: 16px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .badge {
+      display: inline-block;
+      background: #fef3c7;
+      color: #92400e;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      margin-bottom: 6px;
+    }
+
+    .card-title {
+      font-size: 1.12rem;
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 4px;
+    }
+
+    .card-desc {
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+
+    .card-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-top: 1px solid var(--border);
+      padding-top: 12px;
+      gap: 8px;
+    }
+
+    .price {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--accent-hover);
+    }
+
+    .btn {
+      padding: 9px 14px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 0.88rem;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: 0.2s;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #fff;
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-hover);
+    }
+
+    .btn-whatsapp {
+      background: var(--success);
+      color: #fff;
+    }
+
+    .btn-danger {
+      background: var(--danger);
+      color: #fff;
+    }
+
+    .btn-outline {
+      background: #fff;
+      color: var(--primary);
+      border: 1px solid var(--border);
+    }
+
+    /* لوحة الإدارة */
+    .admin-panel {
+      display: none;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.06);
+    }
+
+    .admin-panel.active {
+      display: block;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+      margin-bottom: 18px;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    label {
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+
+    input[type="text"],
+    input[type="number"],
+    select,
+    textarea {
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 0.95rem;
+      width: 100%;
+    }
+
+    textarea {
+      min-height: 80px;
+      resize: vertical;
+    }
+
+    .preview-box {
+      width: 140px;
+      height: 100px;
+      border: 1px dashed var(--border);
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      background: #f8fafc;
+      margin-top: 6px;
+    }
+
+    .preview-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .admin-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 24px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 12px;
+      font-size: 0.9rem;
+    }
+
+    th, td {
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border);
+      text-align: right;
+    }
+
+    th {
+      background: #f8fafc;
+      font-weight: 700;
+    }
+
+    .table-thumb {
+      width: 56px;
+      height: 42px;
+      object-fit: cover;
+      border-radius: 6px;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 40px 20px;
+      color: var(--muted);
+      background: #fff;
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+    }
+
+    footer {
+      text-align: center;
+      padding: 24px 16px;
+      color: var(--muted);
+      font-size: 0.88rem;
+      margin-top: 40px;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="header-inner">
+      <div class="brand">
+        <h1>شركة الصقر لكاميرات المراقبة</h1>
+        <p>بإدارة: قتيبة الشمري — أنظمة مراقبة وحماية متكاملة</p>
+      </div>
+      <div class="tabs">
+        <button class="tab-btn active" id="tabCustomer" onclick="switchTab('customer')">كتالوج الزبائن</button>
+        <button class="tab-btn" id="tabAdmin" onclick="switchTab('admin')">إدارة الكاميرات والأسعار</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- واجهة الزبائن -->
+    <section id="customerSection">
+      <div class="toolbar">
+        <input type="text" id="searchInput" class="search-input" placeholder="ابحث عن كاميرا، دقة، أو نوع..." oninput="renderCustomerCatalog()" />
+        <select id="categoryFilter" class="search-input" style="max-width: 220px;" onchange="renderCustomerCatalog()">
+          <option value="الكل">جميع الأنواع</option>
+          <option value="خارجية">كاميرات خارجية</option>
+          <option value="داخلية">كاميرات داخلية</option>
+          <option value="لاسلكية">كاميرات لاسلكية / PTZ</option>
+          <option value="بكجات">بكجات كاملة</option>
+        </select>
+      </div>
+
+      <div id="catalogGrid" class="grid"></div>
+    </section>
+
+    <!-- لوحة الإدارة -->
+    <section id="adminSection" class="admin-panel">
+      <h2 style="margin-bottom: 16px;">إضافة أو تعديل كاميرا</h2>
+
+      <form id="cameraForm" onsubmit="saveCamera(event)">
+        <input type="hidden" id="editId" />
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="camName">اسم / موديل الكاميرا *</label>
+            <input type="text" id="camName" required placeholder="مثال: Hikvision 4MP Bullet" />
+          </div>
+
+          <div class="form-group">
+            <label for="camCategory">التصنيف *</label>
+            <select id="camCategory" required>
+              <option value="خارجية">كاميرات خارجية</option>
+              <option value="داخلية">كاميرات داخلية</option>
+              <option value="لاسلكية">كاميرات لاسلكية / PTZ</option>
+              <option value="بكجات">بكجات كاملة</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="camPrice">السعر *</label>
+            <input type="text" id="camPrice" required placeholder="مثال: 45,000 د.ع أو $35" />
+          </div>
+
+          <div class="form-group">
+            <label for="camImageFile">رفع صورة من الجهاز</label>
+            <input type="file" id="camImageFile" accept="image/*" onchange="handleImageUpload(event)" />
+            <div class="preview-box" id="imagePreviewBox">
+              <span style="font-size: 0.8rem; color: #94a3b8;">معاينة الصورة</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="form-group" style="margin-bottom: 16px;">
+          <label for="camDesc">المواصفات والتفاصيل</label>
+          <textarea id="camDesc" placeholder="مثال: رؤية ليلية ملونة، مقاومة للماء IP67، عدسة 2.8mm..."></textarea>
+        </div>
+
+        <div class="admin-actions">
+          <button type="submit" class="btn btn-primary" id="submitBtn">حفظ الكاميرا وعرضها للزبائن</button>
+          <button type="button" class="btn btn-outline" onclick="resetForm()">تفريغ الحقول</button>
+          <button type="button" class="btn btn-outline" onclick="exportData()">تصدير نسخة احتياطية (JSON)</button>
+          <label class="btn btn-outline" style="cursor:pointer;">
+            استيراد نسخة احتياطية
+            <input type="file" accept=".json" style="display:none" onchange="importData(event)" />
+          </label>
+        </div>
+      </form>
+
+      <h3 style="margin-bottom: 10px;">قائمة الكاميرات الحالية</h3>
+      <div style="overflow-x: auto;">
+        <table>
+          <thead>
+            <tr>
+              <th>الصورة</th>
+              <th>الاسم</th>
+              <th>التصنيف</th>
+              <th>السعر</th>
+              <th>إجراءات</th>
+            </tr>
+          </thead>
+          <tbody id="adminTableBody"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    شركة الصقر لكاميرات المراقبة — إدارة قتيبة الشمري
+  </footer>
+
+  <script>
+    const STORAGE_KEY = "saqr_cameras_catalog_v1";
+    const WHATSAPP_NUMBER = "9647700000000"; // غيّر الرقم إلى رقم شركة الصقر بالصيغة الدولية بدون +
+
+    const DEFAULT_IMAGE =
+      "data:image/svg+xml;utf8," +
+      encodeURIComponent(
+        `<svg xmlns="http://www.w3.org/2000/svg" width="400" height="260" viewBox="0 0 400 260">
+          <rect width="400" height="260" fill="#e2e8f0"/>
+          <circle cx="200" cy="115" r="42" fill="#94a3b8"/>
+          <circle cx="200" cy="115" r="18" fill="#334155"/>
+          <rect x="135" y="170" width="130" height="16" rx="8" fill="#94a3b8"/>
+          <text x="200" y="218" text-anchor="middle" fill="#475569" font-size="16" font-family="Arial">شركة الصقر - كاميرات مراقبة</text>
+        </svg>`
+      );
+
+    let cameras = loadCameras();
+    let currentUploadedImage = "";
+
+    function loadCameras() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) return JSON.parse(raw);
+      } catch (e) {
+        console.error(e);
+      }
+      return [
+        {
+          id: "1",
+          name: "كاميرا خارجية 4MP رؤية ليلية",
+          category: "خارجية",
+          price: "45,000 د.ع",
+          desc: "مقاومة للماء والغبار IP67 مع رؤية ليلية واضحة ومناسبة للمنازل والمحلات.",
+          image: DEFAULT_IMAGE
+        },
+        {
+          id: "2",
+          name: "كاميرا داخلية ذكية Wi-Fi",
+          category: "داخلية",
+          price: "35,000 د.ع",
+          desc: "اتصال لاسلكي، صوت ثنائي الاتجاه، ومتابعة مباشرة عبر الهاتف.",
+          image: DEFAULT_IMAGE
+        }
+      ];
+    }
+
+    function saveToStorage() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(cameras));
+    }
+
+    function switchTab(tab) {
+      const isCustomer = tab === "customer";
+      document.getElementById("customerSection").style.display = isCustomer ? "block" : "none";
+      document.getElementById("adminSection").classList.toggle("active", !isCustomer);
+      document.getElementById("tabCustomer").classList.toggle("active", isCustomer);
+      document.getElementById("tabAdmin").classList.toggle("active", !isCustomer);
+
+      if (isCustomer) {
+        renderCustomerCatalog();
+      } else {
+        renderAdminTable();
+      }
+    }
+
+    function handleImageUpload(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+
+      const reader = new FileReader();
+      reader.onload = function (e) {
+        currentUploadedImage = e.target.result;
+        document.getElementById("imagePreviewBox").innerHTML = `<img src="${currentUploadedImage}" alt="معاينة" />`;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function saveCamera(event) {
+      event.preventDefault();
+
+      const editId = document.getElementById("editId").value;
+      const name = document.getElementById("camName").value.trim();
+      const category = document.getElementById("camCategory").value;
+      const price = document.getElementById("camPrice").value.trim();
+      const desc = document.getElementById("camDesc").value.trim();
+
+      if (!name || !price) return;
+
+      if (editId) {
+        const idx = cameras.findIndex((c) => c.id === editId);
+        if (idx !== -1) {
+          cameras[idx] = {
+            ...cameras[idx],
+            name,
+            category,
+            price,
+            desc,
+            image: currentUploadedImage || cameras[idx].image || DEFAULT_IMAGE
+          };
+        }
+      } else {
+        cameras.unshift({
+          id: Date.now().toString(),
+          name,
+          category,
+          price,
+          desc,
+          image: currentUploadedImage || DEFAULT_IMAGE
+        });
+      }
+
+      saveToStorage();
+      resetForm();
+      renderAdminTable();
+      renderCustomerCatalog();
+      alert("تم حفظ الكاميرا بنجاح وأصبحت ظاهرة في كتالوج الزبائن.");
+    }
+
+    function editCamera(id) {
+      const cam = cameras.find((c) => c.id === id);
+      if (!cam) return;
+
+      document.getElementById("editId").value = cam.id;
+      document.getElementById("camName").value = cam.name;
+      document.getElementById("camCategory").value = cam.category;
+      document.getElementById("camPrice").value = cam.price;
+      document.getElementById("camDesc").value = cam.desc || "";
+      currentUploadedImage = cam.image || "";
+      document.getElementById("imagePreviewBox").innerHTML = `<img src="${cam.image || DEFAULT_IMAGE}" alt="معاينة" />`;
+      document.getElementById("submitBtn").textContent = "تحديث بيانات الكاميرا";
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function deleteCamera(id) {
+      if (!confirm("هل أنت متأكد من حذف هذه الكاميرا؟")) return;
+      cameras = cameras.filter((c) => c.id !== id);
+      saveToStorage();
+      renderAdminTable();
+      renderCustomerCatalog();
+    }
+
+    function resetForm() {
+      document.getElementById("cameraForm").reset();
+      document.getElementById("editId").value = "";
+      currentUploadedImage = "";
+      document.getElementById("submitBtn").textContent = "حفظ الكاميرا وعرضها للزبائن";
+      document.getElementById("imagePreviewBox").innerHTML = `<span style="font-size: 0.8rem; color: #94a3b8;">معاينة الصورة</span>`;
+    }
+
+    function renderCustomerCatalog() {
+      const query = document.getElementById("searchInput").value.trim().toLowerCase();
+      const cat = document.getElementById("categoryFilter").value;
+      const grid = document.getElementById("catalogGrid");
+
+      const filtered = cameras.filter((cam) => {
+        const matchesCat = cat === "الكل" || cam.category === cat;
+        const matchesText =
+          !query ||
+          cam.name.toLowerCase().includes(query) ||
+          (cam.desc && cam.desc.toLowerCase().includes(query)) ||
+          cam.price.toLowerCase().includes(query);
+        return matchesCat && matchesText;
+      });
+
+      if (!filtered.length) {
+        grid.innerHTML = `<div class="empty-state" style="grid-column: 1 / -1;">لا توجد كاميرات مطابقة للبحث حالياً.</div>`;
+        return;
+      }
+
+      grid.innerHTML = filtered
+        .map((cam) => {
+          const waMsg = encodeURIComponent(
+            `مرحباً شركة الصقر (إدارة قتيبة الشمري)، أود الاستفسار عن: ${cam.name} - السعر: ${cam.price}`
+          );
+          return `
+            <article class="card">
+              <div class="card-img-wrap">
+                <img src="${cam.image || DEFAULT_IMAGE}" alt="${escapeHtml(cam.name)}" />
+              </div>
+              <div class="card-body">
+                <div>
+                  <span class="badge">${escapeHtml(cam.category)}</span>
+                  <h3 class="card-title">${escapeHtml(cam.name)}</h3>
+                  <p class="card-desc">${escapeHtml(cam.desc || "كاميرا مراقبة عالية الجودة من شركة الصقر.")}</p>
+                </div>
+                <div class="card-footer">
+                  <span class="price">${escapeHtml(cam.price)}</span>
+                  <a class="btn btn-whatsapp" target="_blank" rel="noopener" href="https://wa.me/${WHATSAPP_NUMBER}?text=${waMsg}">
+                    طلب عبر واتساب
+                  </a>
+                </div>
+              </div>
+            </article>
+          `;
+        })
+        .join("");
+    }
+
+    function renderAdminTable() {
+      const tbody = document.getElementById("adminTableBody");
+      if (!cameras.length) {
+        tbody.innerHTML = `<tr><td colspan="5" style="text-align:center; color:#64748b;">لا توجد كاميرات مضافة بعد.</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = cameras
+        .map(
+          (cam) => `
+          <tr>
+            <td><img class="table-thumb" src="${cam.image || DEFAULT_IMAGE}" alt="${escapeHtml(cam.name)}" /></td>
+            <td><strong>${escapeHtml(cam.name)}</strong></td>
+            <td>${escapeHtml(cam.category)}</td>
+            <td>${escapeHtml(cam.price)}</td>
+            <td>
+              <button class="btn btn-outline" onclick="editCamera('${cam.id}')">تعديل</button>
+              <button class="btn btn-danger" onclick="deleteCamera('${cam.id}')">حذف</button>
+            </td>
+          </tr>
+        `
+        )
+        .join("");
+    }
+
+    function exportData() {
+      const blob = new Blob([JSON.stringify(cameras, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "saqr-cameras-backup.json";
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    function importData(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function (e) {
+        try {
+          const parsed = JSON.parse(e.target.result);
+          if (Array.isArray(parsed)) {
+            cameras = parsed;
+            saveToStorage();
+            renderAdminTable();
+            renderCustomerCatalog();
+            alert("تم استيراد البيانات بنجاح.");
+          } else {
+            alert("ملف غير صالح.");
+          }
+        } catch {
+          alert("تعذر قراءة الملف.");
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    // التشغيل الأولي
+    renderCustomerCatalog();
+    renderAdminTable();
+  </script>
+</body>
+</html>
